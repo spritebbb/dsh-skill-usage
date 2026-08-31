@@ -1,0 +1,4 @@
+# dsh-skill-usage bundle patch: register the host plugin entry in the profile.
+- insert:
+    - id: dsh-skill-usage
+      name: dsh-skill-usage
