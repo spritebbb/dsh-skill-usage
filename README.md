@@ -1,14 +1,19 @@
 # dsh-skill-usage
 
-> Real-time skill usage display for DeepSeek Harness Web GUI.
-> DeepSeek Harness 实时技能显示小插件 ✨
+> Sidebar skill hub for DeepSeek Harness Web GUI.
+> DeepSeek Harness 侧边栏技能中心 ✨
 
-A DSH plugin that shows the currently active skill as a composer dock chip
-below the chat input box. When the session has used more than one skill, a
-hover tooltip lists the full first-use history.
+A DSH plugin that lives at the bottom of the sidebar:
 
-一只安装在输入框下方的小徽章：实时告诉你 DSH「现在正在用什么技能」，
-悬停还能看到本会话用过的技能历史。装上就能用，不需要任何配置～
+- **Shows the current skill** — the most recently used skill of the active
+  session, plus the full first-use history.
+- **Enables skills for the conversation** — pick one or several skills from
+  the session's available catalog and enable them at once. Each selected skill
+  is shipped as a `/name` gesture in a single prompt, so the host injects its
+  instructions and the model can use it for the whole conversation.
+
+侧边栏底部的小徽章：实时告诉你当前会话「现在正在用什么技能」，还能一次勾选
+一个或数个技能并启用——技能说明注入本轮对话，模型整轮可用。装上就能用～
 
 ## 🐾 Star us!
 
@@ -32,7 +37,7 @@ hover tooltip lists the full first-use history.
 
 ## 📸 截图 Screenshot
 
-![Skill usage dock chip in action](./docs/screenshot.svg)
+![Skill usage sidebar hub in action](./docs/screenshot.svg)
 
 > 占位截图：等 DSH 重启后换成真实截图（替换 `docs/screenshot.svg` 或另存为 `docs/screenshot.png`）
 
@@ -42,8 +47,12 @@ The plugin registers a `skillUsage` session projection (a pure fold over the
 session log) that observes `skill` tool calls and user-explicit `/name`
 invocations, folding them into a `{ active, history }` wire value.
 
-The browser half reads the projection via the standard `useProjection('skillUsage')`
-seat and renders a centered chip in the `conversation.composer.dock` band.
+The browser half reads that projection for the current session through the
+global `useSessions` seat (the host folds projection values into list rows) and
+renders a trigger in the sidebar's `sidebar.footer.action` band. Opening the
+panel lists the used skills and the session's available skill catalog; the
+Enable action builds one `/name …` prompt, so the host's tool-skill boundary
+injects every selected body into the conversation.
 
 ## Install
 
@@ -61,12 +70,22 @@ dsh plugin --profile web add /path/to/dsh-skill-usage
 
 ## Usage 使用说明
 
-**No configuration needed.** Once installed, the chip appears automatically when
-the model loads a skill or you invoke one via `/name`. Before any skill use,
-the dock renders nothing.
+**No configuration needed.** Once installed, the skill trigger appears at the
+bottom of the sidebar. Before any skill use, the badge shows a generic label;
+after the model loads a skill (or you invoke one via `/name`), it shows the
+current skill. Clicking the badge opens the panel:
 
-**不需要任何配置。** 装上后，当模型加载某个技能、或你通过 `/name` 显式调用时，
-输入框下方会自动出现技能名称徽章。本会话用过多个技能时，悬停可查看完整历史。
+- **本会话已使用 / Used this session** — the skills used so far.
+- **可用技能 / Available skills** — the session's user-invocable catalog, with
+  checkboxes.
+- **启用 (N) / Enable (N)** — send the selected skills (one or several) as a
+  `/name …` prompt; the host injects their instructions and they stay available
+  for the rest of the conversation.
+
+**不需要任何配置。** 装上后，侧边栏底部会出现技能徽章。模型加载某个技能、或
+你通过 `/name` 显式调用后，徽章显示当前技能。点击徽章打开面板：可查看本会话
+已使用的技能、勾选一个或数个可用技能，点「启用」一次注入——技能说明进入对话
+上下文，模型整轮可用。
 
 ## Build
 

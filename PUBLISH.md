@@ -1,23 +1,26 @@
-# 🐱 dsh-skill-usage — 实时技能显示小插件 ✨
+# 🐱 dsh-skill-usage — 侧边栏技能中心 ✨
 
-> **English** · Real-time skill usage display for DeepSeek Harness Web GUI.
-> **中文** · DeepSeek Harness 实时技能显示小插件，输入框下方的可爱小徽章～
+> **English** · Sidebar skill hub for DeepSeek Harness Web GUI.
+> **中文** · DeepSeek Harness 侧边栏技能中心，显示当前技能并可一次启用多个技能～
 
 ---
 
 ## 🌟 这是什么？
 
-一只安装在 DSH 输入框下方的小徽章，**实时告诉你「现在正在用什么技能」**，悬停还能看到本会话用过的技能历史。装上就能用，不需要任何配置～ 🎉
+一只安装在 DSH 侧边栏底部的小徽章，**实时显示当前会话正在使用的技能**，
+点击可查看本会话已用技能历史，以及**勾选一个或数个可用技能，一次「启用」**
+——技能说明注入对话上下文，模型整轮可用。装上就能用，不需要任何配置～ 🎉
 
-A tiny chip below the chat input box that shows the **currently active skill**
-in real time. Hover to see the full skill history for this session. Zero config,
-zero effort. ✨
+A sidebar badge that shows the **currently active skill** in real time.
+Click to see the full skill history and **enable one or several skills at once**
+— the selected skills are injected into the conversation so the model can use
+them throughout. Zero config, zero effort. ✨
 
 ---
 
 ## 🖼️ 截图效果
 
-![Skill usage dock chip in action](docs/screenshot.svg)
+![Skill usage sidebar hub in action](docs/screenshot.svg)
 
 _占位截图：等 DSH 重启后换成真实截图（替换 `docs/screenshot.svg` 或另存为 `docs/screenshot.png`）_
 
@@ -41,19 +44,34 @@ dsh plugin --profile web add /path/to/dsh-skill-usage
 
 ## 🎯 使用方法
 
-**不需要任何配置。** 装上后，当模型加载某个技能、或你通过 `/name` 显式调用时，输入框下方会自动出现技能名称徽章。本会话用过多个技能时，悬停可查看完整历史。
+**不需要任何配置。** 装上后，侧边栏底部会出现技能徽章。模型加载某个技能、
+或你通过 `/name` 显式调用后，徽章显示当前技能。点击徽章打开面板：
 
-**No configuration needed.** The chip appears automatically when the model
-loads a skill or you invoke one via `/name`. Before any skill use, the dock
-renders nothing.
+- **本会话已使用** — 已用技能列表
+- **可用技能** — 当前会话可用的技能目录，支持多选勾选
+- **启用 (N)** — 把选中的技能（单个或数个）以 `/name` 手势一次发送，
+  Host 自动注入技能说明，模型整轮对话可用
+
+**No configuration needed.** The skill badge appears at the bottom of the
+sidebar when the model loads a skill or you invoke one via `/name`. Click
+the badge to open the panel:
+
+- **Used this session** — skills used so far
+- **Available skills** — the session's skill catalog, checkbox-selectable
+- **Enable (N)** — send all selected skills as one `/name` prompt; the host
+  injects each body, so they stay available for the whole conversation
 
 ---
 
 ## 🔧 技术原理
 
-- 宿主侧注册 `skillUsage` 会话投影，监听 `skill` 工具调用和用户显式 `/name` 调用，折叠成 `{ active, history }` 状态
-- 浏览器侧通过 `useProjection('skillUsage')` 实时读取，渲染到 `conversation.composer.dock` 槽位
-- 纯投影模式，无轮询、无额外事件监听、无状态管理
+- 宿主侧注册 `skillUsage` 会话投影，监听 `skill` 工具调用和用户显式
+  `/name` 调用，折叠成 `{ active, history }` 状态
+- 浏览器侧通过 `sidebar.footer.action` 槽位渲染，投影值读取自全局
+  `useSessions` 的列表行投影值（Host 已折叠入行）
+- 启用技能：通过 `session.prompt` 发送 `/name1 /name2` 用户消息，Host
+  的 tool-skill 预步自动识别手势并注入技能正文，纯 DSH 标准路径
+- 无轮询、无额外事件监听、无状态管理
 
 ---
 
