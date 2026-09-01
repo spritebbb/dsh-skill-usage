@@ -1,7 +1,7 @@
 import type { PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots';
 import type { SkillUsageProjection } from '../types.ts';
 /** Presentational props of the chip: the projected value plus the skill locale seat. */
-export interface SkillUsageChipProps extends PropsLocale<'skill'> {
+export interface SkillUsageChipProps extends PropsLocale<'skill-usage'> {
     /** Live projection value; undefined = host capability absent. */
     usage: SkillUsageProjection | undefined;
 }
@@ -13,7 +13,7 @@ export interface SkillUsageChipProps extends PropsLocale<'skill'> {
  */
 export declare function SkillUsageChip({ usage, t }: SkillUsageChipProps): import("react").JSX.Element | null;
 /** Full props of the composer-dock entry: session standard kit + the skill locale seat. */
-export type SkillUsageDockProps = PropsRuntime<'conversation.composer.dock'> & PropsLocale<'skill'>;
+export type SkillUsageDockProps = PropsRuntime<'conversation.composer.dock'> & PropsLocale<'skill-usage'>;
 /**
  * Dock adapter: reads the host-computed `skillUsage` projection and renders the
  * presentational chip.

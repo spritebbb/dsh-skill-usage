@@ -1,6 +1,6 @@
-/** `skill` namespace dictionaries for the skill usage dock. */
+/** `skill-usage` namespace dictionaries for the skill usage dock. */
 /** Dictionary namespace owned by this plugin. */
-export declare const NS = "skill";
+export declare const NS = "skill-usage";
 /** Simplified Chinese dictionary (the key-set source of truth). */
 export declare const zh: {
     'dock.active': string;

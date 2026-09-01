@@ -10,7 +10,7 @@ import { type SkillKey } from './locales.ts';
 declare module '@deepseek-ai/dsh-client-ui-slots' {
     interface LocaleNamespaceMap {
         /** The skill usage dock's copy. */
-        skill: SkillKey;
+        'skill-usage': SkillKey;
     }
 }
 export declare const inject: string[];
