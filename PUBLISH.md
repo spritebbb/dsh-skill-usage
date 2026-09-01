@@ -17,7 +17,9 @@ zero effort. ✨
 
 ## 🖼️ 截图效果
 
-_(你可以在发布前上传一张效果截图放到这里，比如输入框下方显示 "技能 · proxy-sync" 的截图)_
+![Skill usage dock chip in action](docs/screenshot.svg)
+
+_占位截图：等 DSH 重启后换成真实截图（替换 `docs/screenshot.svg` 或另存为 `docs/screenshot.png`）_
 
 ---
 

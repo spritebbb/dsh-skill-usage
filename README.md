@@ -30,6 +30,12 @@ hover tooltip lists the full first-use history.
 >
 > ——— 一只认真敲代码的小插件 🐱✨
 
+## 📸 截图 Screenshot
+
+![Skill usage dock chip in action](docs/screenshot.svg)
+
+> 占位截图：等 DSH 重启后换成真实截图（替换 `docs/screenshot.svg` 或另存为 `docs/screenshot.png`）
+
 ## How it works
 
 The plugin registers a `skillUsage` session projection (a pure fold over the
@@ -53,11 +59,14 @@ dsh plugin --profile web add dsh-skill-usage
 dsh plugin --profile web add /path/to/dsh-skill-usage
 ```
 
-## Usage
+## Usage 使用说明
 
-No configuration needed. Once installed, the chip appears automatically when
+**No configuration needed.** Once installed, the chip appears automatically when
 the model loads a skill or you invoke one via `/name`. Before any skill use,
 the dock renders nothing.
+
+**不需要任何配置。** 装上后，当模型加载某个技能、或你通过 `/name` 显式调用时，
+输入框下方会自动出现技能名称徽章。本会话用过多个技能时，悬停可查看完整历史。
 
 ## Build
 
