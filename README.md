@@ -32,7 +32,7 @@ hover tooltip lists the full first-use history.
 
 ## 📸 截图 Screenshot
 
-![Skill usage dock chip in action](docs/screenshot.svg)
+![Skill usage dock chip in action](./docs/screenshot.svg)
 
 > 占位截图：等 DSH 重启后换成真实截图（替换 `docs/screenshot.svg` 或另存为 `docs/screenshot.png`）
 
