@@ -1,6 +1,6 @@
 {
   "name": "dsh-skill-usage",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Real-time display of the currently active skill in the DeepSeek Harness Web GUI — a composer dock chip showing the current skill name with hover history. 🌟 实时显示 DSH 当前正在使用的技能，安装在输入框下方的小徽章，装上就能用～",
   "keywords": [
     "deepseek-harness",
